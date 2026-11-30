@@ -15,4 +15,17 @@ func main() {
 		domain.Money(-250),
 		domain.Money(-5),
 	)
+
+	// Category
+	fmt.Println(
+		domain.CategoryFood,
+		domain.CategoryTransport,
+		domain.Category(0),
+		domain.Category(99),
+	)
+	fmt.Println(
+		domain.CategoryFood.IsValid(),
+		domain.Category(0).IsValid(),
+		domain.Category(99).IsValid(),
+	)
 }

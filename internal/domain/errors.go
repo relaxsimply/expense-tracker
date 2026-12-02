@@ -8,8 +8,8 @@ import (
 var ErrNotFound = errors.New("not found")
 
 type ValidationError struct {
-	Message string
 	Field   string
+	Message string
 }
 
 func (err ValidationError) Error() string {

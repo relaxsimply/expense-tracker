@@ -1,8 +1,8 @@
 package domain
 
 import (
+	"strings"
 	"time"
-	"unicode/utf8"
 )
 
 type Income struct {
@@ -14,8 +14,9 @@ func NewIncome(id int, amount Money, note string, date time.Time, source string)
 	if err := validBase(amount, note, date); err != nil {
 		return nil, err
 	}
-	if utf8.RuneCountInString(source) == 0 {
-		return nil, ValidationError{Field: "source", Message: "Пуст ое поле source"}
+	source = strings.TrimSpace(source)
+	if source == "" {
+		return nil, ValidationError{Field: "source", Message: "Пустое поле source"}
 	}
 
 	return &Income{

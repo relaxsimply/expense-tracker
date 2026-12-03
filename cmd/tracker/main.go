@@ -4,6 +4,7 @@ import (
 	"fmt"
 
 	"github.com/relaxsimply/expense-tracker/internal/domain"
+	"github.com/relaxsimply/expense-tracker/internal/storage"
 )
 
 func main() {
@@ -28,4 +29,7 @@ func main() {
 		domain.Category(0).IsValid(),
 		domain.Category(99).IsValid(),
 	)
+
+	b := storage.NewMemoryStorage()
+	fmt.Println(b.Get(2))
 }

@@ -24,3 +24,20 @@ func validBase(amount Money, note string, date time.Time) error {
 	}
 	return nil
 }
+
+type Transaction interface {
+	Base() BaseTransaction // возвращает общую часть
+	Kind() Kind            //вид записи
+	SignedAmount() Money   //сумма со знаком влияние на баланс
+}
+
+func (b BaseTransaction) Base() BaseTransaction {
+	return BaseTransaction{
+		ID:     b.ID,
+		Amount: b.Amount,
+		Date:   b.Date,
+		Note:   b.Note,
+	}
+}
+
+//

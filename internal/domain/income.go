@@ -24,3 +24,11 @@ func NewIncome(id int, amount Money, note string, date time.Time, source string)
 		Source:          source,
 	}, nil
 }
+
+func (i *Income) Kind() Kind {
+	return KindIncome
+}
+
+func (i *Income) SignedAmount() Money {
+	return i.Amount
+}

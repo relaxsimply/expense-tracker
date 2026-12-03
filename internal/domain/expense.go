@@ -22,3 +22,11 @@ func NewExpense(id int, amount Money, category Category, note string, date time.
 	}, nil
 
 }
+
+func (e *Expense) Kind() Kind {
+	return KindExpense
+}
+
+func (e *Expense) SignedAmount() Money {
+	return -e.Amount
+}

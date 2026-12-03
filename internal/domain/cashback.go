@@ -28,3 +28,12 @@ func NewCashback(id int, amount Money, date time.Time, note string, source strin
 		ExpenseID:       expenseID,
 	}, nil
 }
+
+func (k *Cashback) Kind() Kind {
+	return KindCashback
+}
+
+func (k *Cashback) SignedAmount() Money {
+	return k.Amount
+
+}
